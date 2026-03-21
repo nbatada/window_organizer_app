@@ -16,12 +16,20 @@ Manual macOS menu bar app for persistent window positions.
 
 ## Run it
 ```bash
-cd /Users/nbatada/git/ideas/window_organizer
-swift run WindowOrganizerApp
+cd /Users/nbatada/git/window_organizer_app
+swift run --disable-sandbox WindowOrganizerApp
 ```
 
-## Test it
+## Install as a real menu bar app
 ```bash
-cd /Users/nbatada/git/ideas/window_organizer
-swift test
+cd /Users/nbatada/git/window_organizer_app
+chmod +x scripts/install-menu-bar-app.sh
+./scripts/install-menu-bar-app.sh
+```
+
+## Notes
+- The installer creates `~/Applications/WindowOrganizerApp.app`.
+- The app runs as a menu bar app with no Dock icon.
+- On first launch, grant Accessibility access to `WindowOrganizerApp.app` in System Settings.
+- `swift test` is not available from Command Line Tools alone; use full Xcode if you want XCTest support.
 ```

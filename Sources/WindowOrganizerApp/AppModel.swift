@@ -57,6 +57,10 @@ final class AppModel: ObservableObject {
         accessibilityGranted ? "Accessibility access is enabled." : "Accessibility access is required to track and restore windows."
     }
 
+    func setStatusMessage(_ message: String) {
+        statusMessage = message
+    }
+
     func requestAccessibilityPermission() {
         accessibilityGranted = accessibilityService.isAccessibilityTrusted(prompt: true)
         statusMessage = accessibilityGranted ? "Accessibility access is ready." : "Grant Accessibility access in System Settings."
@@ -100,13 +104,11 @@ final class AppModel: ObservableObject {
             return
         }
 
-        let visibleFrame = NSScreen.main?.visibleFrame ?? .zero
         var restoredCount = 0
 
         for trackedApp in trackedApps where trackedApp.trackingEnabled {
-            let clampedFrame = FrameClamp.clamp(trackedApp.frame.cgRect, to: visibleFrame)
             suppressedBundles.insert(trackedApp.bundleId)
-            let restored = accessibilityService.setFrame(clampedFrame, forBundleId: trackedApp.bundleId)
+            let restored = accessibilityService.setFrame(trackedApp.frame.cgRect, forBundleId: trackedApp.bundleId)
             scheduleSuppressionReset(for: trackedApp.bundleId)
             restoredCount += restored ? 1 : 0
         }

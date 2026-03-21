@@ -5,6 +5,16 @@ struct PreferencesView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
+            GroupBox("Startup") {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Window Organizer is running in the menu bar.")
+                        .font(.headline)
+                    Text("Use the menu bar icon to track the current app and restore saved window positions.")
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
             GroupBox("Permissions") {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(model.accessibilityStatusText)
